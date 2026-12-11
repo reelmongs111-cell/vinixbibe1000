@@ -97,16 +97,6 @@ async function startServer() {
 
     app.use(express.static(publicDir, { index: false }));
 
-    app.get('/__temp_download_zip', (_req: Request, res: Response) => {
-      const zipPath = '/tmp/vinix-vibe-clean.zip';
-      if (!fs.existsSync(zipPath)) {
-        res.status(404).send('ZIP not found');
-        return;
-      }
-      res.setHeader('Cache-Control', 'no-store');
-      res.download(zipPath, 'vinix-vibe-clean.zip');
-    });
-
     app.get('/', async (req: Request, res: Response, next: NextFunction) => {
       try {
         const template = fs.readFileSync(path.resolve(__dirname, 'index.html'), 'utf-8');
